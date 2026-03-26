@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ "Регистрация" if mode == "register" else "Вход" }}{% endblock %}
+{% block content %}
+<style>
+  .auth-wrap {
+    min-height: calc(100vh - 56px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 24px;
+  }
+  .auth-box {
+    width: 100%; max-width: 400px;
+  }
+  .auth-header {
+    text-align: center; margin-bottom: 36px;
+  }
+  .auth-header h1 {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: 52px; letter-spacing: 3px; color: var(--accent);
+    line-height: 1;
+  }
+  .auth-header p {
+    color: var(--muted); font-size: 13px; margin-top: 8px;
+  }
+  .auth-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px;
+  }
+  .tabs {
+    display: flex; margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs a {
+    flex: 1; text-align: center;
+    padding: 10px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .8px;
+    text-decoration: none; color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px; transition: all .2s;
+  }
+  .tabs a.active {
+    color: var(--accent); border-bottom-color: var(--accent);
+  }
+</style>
+
+<div class="auth-wrap">
+  <div class="auth-box">
+    <div class="auth-header">
+      <h1>БЛОГ</h1>
+      <p>{{ "Создайте аккаунт" if mode == "register" else "Рады вас видеть снова" }}</p>
+    </div>
+    <div class="auth-card">
+      <div class="tabs">
+        <a href="/login" class="{{ 'active' if mode == 'login' else '' }}">Войти</a>
+        <a href="/register" class="{{ 'active' if mode == 'register' else '' }}">Регистрация</a>
+      </div>
+
+      {% if error %}
+      <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if mode == "register" %}
+      <form method="post" action="/register">
+        <div class="field">
+          <label>Имя пользователя</label>
+          <input type="text" name="username" placeholder="cooluser123" required autofocus>
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Создать аккаунт</button>
+      </form>
+      {% else %}
+      <form method="post" action="/login">
+        <div class="field">
+          <label>Имя пользователя</label>
+          <input type="text" name="username" placeholder="cooluser123" required autofocus>
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Войти</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

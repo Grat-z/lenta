@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Новый пост{% endblock %}
+{% block content %}
+<style>
+  .page-header {
+    padding: 40px 0 0;
+    margin-bottom: 32px;
+  }
+  .page-header h1 {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: 44px; letter-spacing: 3px; color: var(--text);
+  }
+  .page-header p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  .create-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 36px;
+  }
+  .image-preview {
+    display: none; margin-top: 12px;
+    border-radius: var(--radius); overflow: hidden;
+    max-height: 320px;
+  }
+  .image-preview img {
+    width: 100%; max-height: 320px; object-fit: cover; display: block;
+  }
+  .actions { display: flex; gap: 12px; margin-top: 4px; }
+</style>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Новый пост</h1>
+    <p>Поделитесь чем-нибудь интересным</p>
+  </div>
+
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+
+  <div class="create-card">
+    <form method="post" action="/post/create" enctype="multipart/form-data">
+      <div class="field">
+        <label>Заголовок</label>
+        <input type="text" name="title" placeholder="О чём ваш пост?" required autofocus>
+      </div>
+      <div class="field">
+        <label>Текст</label>
+        <textarea name="content" placeholder="Напишите что-нибудь..." style="min-height:180px" required></textarea>
+      </div>
+      <div class="field">
+        <label>Картинка (необязательно)</label>
+        <label class="file-label" for="img-input">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span id="img-name">Загрузить изображение</span>
+        </label>
+        <input type="file" id="img-input" name="image" accept="image/*" onchange="previewImg(this)">
+        <div class="image-preview" id="preview">
+          <img id="preview-img" src="" alt="preview">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Опубликовать</button>
+        <a href="/profile" class="btn btn-ghost">Отмена</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function previewImg(input) {
+  const name = input.files[0]?.name;
+  document.getElementById('img-name').textContent = name || 'Загрузить изображение';
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('preview-img').src = e.target.result;
+      document.getElementById('preview').style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+{% endblock %}
